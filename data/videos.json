@@ -1,7 +1,7 @@
 {
   "neuhausen": {
     "title": "Brandschutzeinheit – Neuhausen/Spree",
-    "youtubeId": null
+    "youtubeId": "PmlF7KyDpPM"
   },
   "wolfshain": {
     "title": "Feuerwehr-Pokallauf Wolfshain",
@@ -10,5 +10,17 @@
   "forst": {
     "title": "Forst vom Sonnenuntergang bis zur Dunkelheit",
     "youtubeId": null
+  },
+  "forst145": {
+    "title": "145 Jahre Feuerwehr Forst (Lausitz) – Teleskopmast steigen",
+    "youtubeId": "6YeKDW-5mMw"
+  },
+  "eichwege": {
+    "title": "Badesee Eichwege – Dezember 2026",
+    "youtubeId": "nI5Q_Ygz7yw"
+  },
+  "avata360": {
+    "title": "Bohsdorf / Felixsee – mit der Avata 360",
+    "youtubeId": "dLxHupSxvIc"
   }
 }
