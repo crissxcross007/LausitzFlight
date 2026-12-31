@@ -20,9 +20,9 @@ Stand: 31. Dezember 2026
 ## Gemeinsam Schritt für Schritt
 1. [x] YouTube-Kanal erhalten und vier passende Filme zugeordnet.
    [ ] Wiedergabe im normalen Nutzerbrowser bestätigen; die Cloud-Vorschau meldet trotz vorhandener öffentlicher Metadaten teilweise „nicht verfügbar“.
-2. [ ] Hintergrundfilm: drei bis fünf eigene Originalclips oder Exporte ohne Musik bereitstellen; insgesamt etwa 12–20 Sekunden auswählen. Bis dahin läuft eine ausdrücklich fotografische Bildfolge.
-3. [ ] Hero-Film schneiden und als optimierte MP4/WebM bereitstellen; Pfad in `data/experience.json` bei `heroVideo` eintragen. Nur lokale Pfade unter assets/ oder media/ werden akzeptiert.
-4. [ ] Echte Avata-360-Szene auswählen und Export prüfen. Aktuell zeigt die Seite eine klar bezeichnete Formatvorschau aus einem Foto, keinen angeblichen 360°-Film.
+2. [ ] Hintergrundfilm: drei bis fünf eigene Originalclips oder Exporte ohne Musik bereitstellen; insgesamt etwa 12–20 Sekunden auswählen. Bis dahin steht ein einzelnes eigenes Abendglanzfoto im Einstieg.
+3. [ ] Hero-Film schneiden und als optimierte MP4/WebM bereitstellen; Pfad in `data/experience.json` bei `heroVideo` eintragen. Die frühere Video-Konfiguration ist erhalten; der neue statische Einstieg benötigt dafür eine eigene Einbindung.
+4. [ ] Echte Avata-360-Szene auswählen und Export prüfen. Der frühere Formatvergleich ist entfernt. Der neue Bereich ist ausdrücklich ein Platzhalter bis zum echten Kugelpanorama.
 5. [ ] Ein konkretes Dach-/Gebäudeprojekt mit Details gemeinsam auswählen. Aktuelle Bilder zeigen vorhandene sichtbare Dachflächen, keine behaupteten Schäden oder Gutachten.
 6. [ ] Exakte Bezeichnung und Termin des Lehrgangs „Führungsmittel Drohne“ bei Gelegenheit mit Bescheinigung abgleichen. Inhalt basiert derzeit auf Chris' Angabe; keine offene Prüfungsbehauptung.
 7. [ ] Weitere angekündigte Qualifikation ergänzen, sobald die Bescheinigung vorliegt. Keine erfundenen Nachweise und keine öffentliche leere Zertifikatskarte.
@@ -38,3 +38,17 @@ Stand: 31. Dezember 2026
 - Systemschriftarten, eigene Bilddateien, kein neu hinzugefügtes Tracking.
 - Die Originalaufnahmen bleiben unverändert; die bestehenden optimierten Dateien werden wiederverwendet.
 - Die Zertifikatsfotos werden nicht in das öffentliche Repository aufgenommen.
+
+
+## Design-Runde 2 – 31. Dezember 2026
+- [x] Eigenständiger, großflächiger Bildauftritt mit neuer Typografie und kantiger Gestaltung.
+- [x] Automatischen Bildwechsel und den großen „Bewegung pausieren“-Knopf auf der Startseite entfernt.
+- [x] A1/A3 + A2, LSTE, BBK/BABZ und DFV direkt im Vertrauensbereich nach dem Einstieg sichtbar gemacht.
+- [x] Leistungsbereiche als auswählbare Bildstrecke statt Standardkarten gestaltet.
+- [x] Gebäude mit Pluspunkten beibehalten und als eigene Entdeckerfläche ausgebaut.
+- [x] Formatvergleich entfernt; nicht als Avata- oder 360°-Beispiel verwendet.
+- [x] Echten 360°-Bereich klar als vorbereiteten Platzhalter gekennzeichnet.
+- [ ] Erstes vollständiges 360°-Kugelpanorama als zusammengesetztes JPG erhalten (2:1, z. B. 7776×3888 oder 15520×7760 Pixel). Keine Screenshots, Perspektivausschnitte oder Tiny-Planet-Versionen.
+- [ ] Alternativ originale OSV-Datei mit gleichnamigen Begleitdateien oder vollständig gestitchten 360°-Videoexport erhalten.
+- [ ] Erst nach Sichtprüfung das echte Panorama einbauen und Maus-, Touch- sowie Tastaturbedienung prüfen.
+- [ ] Für einen Rundgang mit mehreren Standorten: mehrere zusammengehörige Kugelpanoramen plus Angaben, welche Standorte verbunden werden sollen.
