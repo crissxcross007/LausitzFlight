@@ -23,3 +23,6 @@ body{background:#fff}.sm-width{width:min(1360px,calc(100% - 112px));margin-inlin
 @media(max-width:1000px){.sm-scenes-grid{gap:40px 25px}.sm-scene:last-child{width:calc(50% - 12.5px)}.sm-scene-overlay{bottom:25px;left:23px;right:23px}.sm-scenes-heading{gap:30px}.sm-scenes-heading>p{max-width:350px}.sm-scene-photo{aspect-ratio:1.08}}
 @media(max-width:760px){.sm-scenes{padding-block:0 70px}.sm-scenes-heading{display:block;margin-bottom:30px}.sm-scenes-heading>p{max-width:520px;margin:25px 0 0}.sm-scenes-grid{display:block}.sm-scene{margin-bottom:38px}.sm-scene:nth-child(even){transform:none}.sm-scene:last-child{width:auto;margin:0}.sm-scene-photo{aspect-ratio:1.18}.sm-scene-overlay{bottom:27px;left:25px;right:25px}.sm-v2 .sm-scene-overlay h3{font-size:clamp(2rem,7.8vw,3rem);max-width:440px}.sm-scene-overlay>span{font-size:.875rem;margin-bottom:12px}.sm-scene-caption{padding:16px 3px 0}.sm-scene-caption p{margin-bottom:10px}.sm-scenes-outro{text-align:left;font-size:1.2rem!important;margin-top:40px}.sm-scenes-outro>span{font-size:.875rem;line-height:1.6}}
 @media(prefers-reduced-motion:reduce){.sm-scene-photo img{transition:none}.sm-scene-photo:hover img{transform:none}}
+
+/* SkyWorld is on a light background, unlike the dark project section. */
+#rundumblick .sm-project-heading>p{color:#365363;max-width:540px}
