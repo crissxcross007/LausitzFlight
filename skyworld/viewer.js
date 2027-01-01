@@ -4,6 +4,7 @@ const $=s=>document.querySelector(s), canvas=$('#canvas'), video=$('#video'), vi
 let station='jerischke',yaw=90,pitch=-10,fov=65,drag=null,ready=false,playing=false,hasVideo=false;
 const gl=canvas.getContext('webgl',{alpha:false,antialias:true,preserveDrawingBuffer:false});
 function msg(t){status.textContent=t}
+const gesture=$('#gesture');let gestureShown=false,gestureTimer=0,lookedAround=false;function hideGesture(){clearTimeout(gestureTimer);gesture.hidden=true}function showGesture(){if(gestureShown||lookedAround)return;gestureShown=true;gesture.hidden=false;gestureTimer=setTimeout(hideGesture,4500)}
 function sync(){playing=!video.paused;$('#play').textContent=playing?'Ⅱ':'▷';$('#play').setAttribute('aria-label',playing?'Pausieren':'Wiedergabe starten')}
 const format=t=>!Number.isFinite(t)?'0:00':Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 let program,tex,uni={},textureReady=false;
@@ -33,12 +34,12 @@ let raf=0;function frame(){raf=0;if(ready&&video.readyState>=2&&hasVideo){try{if
 function showFrame(){hasVideo=true;if(raf)cancelAnimationFrame(raf);frame()}
 video.addEventListener('loadedmetadata',()=>{seek.max=video.duration;$('#duration').textContent=format(video.duration)});
 video.addEventListener('timeupdate',()=>{seek.value=video.currentTime;$('#time').textContent=format(video.currentTime)});
-video.addEventListener('seeked',showFrame);video.addEventListener('play',()=>{sync();showFrame()});video.addEventListener('pause',sync);video.addEventListener('ended',sync);
-video.addEventListener('error',()=>msg('Video konnte nicht geladen werden. Die Panoramaansicht bleibt verfügbar.'));
+video.addEventListener('seeked',showFrame);video.addEventListener('play',()=>{sync();showFrame()});video.addEventListener('playing',showGesture);video.addEventListener('pause',()=>{sync();hideGesture()});video.addEventListener('ended',()=>{sync();hideGesture()});
+video.addEventListener('error',()=>{hideGesture();msg('Video konnte nicht geladen werden. Die Panoramaansicht bleibt verfügbar.')});
 function start(){if(!ready)return;welcome.hidden=true;msg('');video.play().catch(()=>msg('Video konnte nicht gestartet werden. Bitte erneut auf Wiedergabe tippen.'))}
 $('#start').addEventListener('click',start);$('#play').addEventListener('click',()=>video.paused?start():video.pause());
 seek.addEventListener('input',()=>{welcome.hidden=true;video.currentTime=+seek.value;showFrame()});
-function move(dx,dy){yaw=((yaw+dx+180)%360+360)%360-180;pitch=Math.max(-89,Math.min(89,pitch+dy));render()}
+function move(dx,dy){if(dx||dy){lookedAround=true;hideGesture()}yaw=((yaw+dx+180)%360+360)%360-180;pitch=Math.max(-89,Math.min(89,pitch+dy));render()}
 canvas.addEventListener('pointerdown',e=>{welcome.hidden=true;canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]});
 canvas.addEventListener('pointermove',e=>{if(!drag)return;move((drag[0]-e.clientX)*.18,(e.clientY-drag[1])*.18);drag=[e.clientX,e.clientY]});['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,()=>{drag=null}));
 canvas.addEventListener('keydown',e=>{const dir={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[e.key];if(dir){e.preventDefault();welcome.hidden=true;move(...dir)}});
