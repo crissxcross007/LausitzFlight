@@ -1,6 +1,7 @@
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s), canvas=$('#canvas'), video=$('#video'), viewport=$('#viewport'), status=$('#status'), welcome=$('#welcome'), seek=$('#seek');
+const stations={"jerischke":{"title":"Gerätehaus Jerischke","date":"4. Oktober 2026","duration":37,"yaw":90,"description":"Dach, Fassade und Umgebung lassen sich aus der Ferne betrachten – eine anschauliche Grundlage für Planung und Baudokumentation."},"sacro":{"title":"Sacro im Abendlicht","date":"29. Oktober 2026","duration":29,"yaw":90,"description":"Die Neiße im goldenen Abendlicht: ein Beispiel dafür, wie emotionale Luftaufnahmen Landschaft und Reiseziele erlebbar machen."},"marbach":{"title":"Weinberg Marbach","date":"Oktober 2026","duration":50,"yaw":0,"description":"Über den Weinberg bei Jerischke, Richtung Windräder und zurück zum Dorf. Entdecke die Umgebung aus deiner eigenen Perspektive."},"neisse-oben":{"title":"Weite der Neiße","date":"Oktober 2026","duration":44,"yaw":0,"description":"Der Blick auf die Neiße zwischen Forst (Lausitz) und Bademeusel zeigt, wie die Region aus der Luft zusammenhängt."},"neisse-nah":{"title":"Mitten über der Neiße","date":"Oktober 2026","duration":53,"yaw":30,"description":"Fliege dicht über der Neiße zwischen Forst (Lausitz) und Bademeusel und entdecke die Uferlandschaft aus einer ganz neuen Perspektive."}};
 let station='jerischke',yaw=90,pitch=-10,fov=65,drag=null,ready=false,playing=false,hasVideo=false;
 const gl=canvas.getContext('webgl',{alpha:false,antialias:true,preserveDrawingBuffer:false});
 function msg(t){status.textContent=t}
@@ -29,7 +30,7 @@ ready=true;loadStill('jerischke');
 }catch(e){console.error(e);msg('Die 360°-Darstellung wird von diesem Browser nicht unterstützt.')}
 }else initSoftware();
 function loadStill(name){const img=new Image();img.onload=()=>{if(station!==name||hasVideo)return;if(gl){gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img)}else softwareSource(img);textureReady=true;render()};img.src='media/'+name+'-pano.jpg'}
-function render(){if(!ready||!textureReady)return;if(!gl){renderSoftware();return}const d=Math.min(devicePixelRatio||1,2),w=Math.round(canvas.clientWidth*d),h=Math.round(canvas.clientHeight*d);if(!w||!h)return;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}gl.viewport(0,0,w,h);gl.uniform1f(uni.yaw,yaw*Math.PI/180);gl.uniform1f(uni.pitch,pitch*Math.PI/180);gl.uniform1f(uni.scale,Math.tan(fov*Math.PI/360));gl.uniform1f(uni.aspect,w/h);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);$('#fallback').hidden=true;}
+function render(){if(!ready||!textureReady)return;canvas.style.visibility='visible';if(!gl){renderSoftware();return}const d=Math.min(devicePixelRatio||1,2),w=Math.round(canvas.clientWidth*d),h=Math.round(canvas.clientHeight*d);if(!w||!h)return;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}gl.viewport(0,0,w,h);gl.uniform1f(uni.yaw,yaw*Math.PI/180);gl.uniform1f(uni.pitch,pitch*Math.PI/180);gl.uniform1f(uni.scale,Math.tan(fov*Math.PI/360));gl.uniform1f(uni.aspect,w/h);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);$('#fallback').hidden=true;}
 let raf=0;function frame(){raf=0;if(ready&&video.readyState>=2&&hasVideo){try{if(gl){gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,video)}else softwareSource(video);textureReady=true}catch(e){msg('Video konnte nicht in 360° dargestellt werden.')}}render();if(!video.paused&&!raf)raf=requestAnimationFrame(frame)}
 function showFrame(){hasVideo=true;if(raf)cancelAnimationFrame(raf);frame()}
 video.addEventListener('loadedmetadata',()=>{seek.max=video.duration;$('#duration').textContent=format(video.duration)});
@@ -38,14 +39,17 @@ video.addEventListener('seeked',showFrame);video.addEventListener('play',()=>{sy
 video.addEventListener('error',()=>{hideGesture();msg('Video konnte nicht geladen werden. Die Panoramaansicht bleibt verfügbar.')});
 function start(){if(!ready)return;welcome.hidden=true;msg('');video.play().catch(()=>msg('Video konnte nicht gestartet werden. Bitte erneut auf Wiedergabe tippen.'))}
 $('#start').addEventListener('click',start);$('#play').addEventListener('click',()=>video.paused?start():video.pause());
-seek.addEventListener('input',()=>{welcome.hidden=true;video.currentTime=+seek.value;showFrame()});
+seek.addEventListener('input',()=>{if(video.readyState<1)return;welcome.hidden=true;video.currentTime=+seek.value;showFrame()});
 function move(dx,dy){if(dx||dy){lookedAround=true;hideGesture()}yaw=((yaw+dx+180)%360+360)%360-180;pitch=Math.max(-89,Math.min(89,pitch+dy));render()}
 canvas.addEventListener('pointerdown',e=>{welcome.hidden=true;canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]});
 canvas.addEventListener('pointermove',e=>{if(!drag)return;move((drag[0]-e.clientX)*.18,(e.clientY-drag[1])*.18);drag=[e.clientX,e.clientY]});['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,()=>{drag=null}));
 canvas.addEventListener('keydown',e=>{const dir={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[e.key];if(dir){e.preventDefault();welcome.hidden=true;move(...dir)}});
 function zoom(delta){fov=Math.max(35,Math.min(100,fov+delta));render()}
-$('#zoomout').onclick=()=>zoom(10);$('#zoomin').onclick=()=>zoom(-10);$('#reset').onclick=()=>{yaw=station==='jerischke'?90:0;pitch=-10;fov=65;render()};
+$('#zoomout').onclick=()=>zoom(10);$('#zoomin').onclick=()=>zoom(-10);$('#reset').onclick=()=>{yaw=stations[station].yaw;pitch=-10;fov=65;render()};
 $('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(viewport.requestFullscreen)await viewport.requestFullscreen();else msg('Vollbild ist auf diesem Gerät nicht verfügbar.')}catch{msg('Vollbild ist auf diesem Gerät nicht verfügbar.')}};
+function selectStation(name){if(!Object.prototype.hasOwnProperty.call(stations,name)||name===station)return;video.pause();if(raf)cancelAnimationFrame(raf);raf=0;hideGesture();gestureShown=false;lookedAround=false;drag=null;hasVideo=false;textureReady=false;sourcePixels=null;projectionKey='';station=name;const s=stations[name];yaw=s.yaw;pitch=-10;fov=65;video.src='media/'+name+'.mp4';video.load();const fallback=$('#fallback');fallback.src='media/'+name+'-flat.jpg';fallback.alt='Luftaufnahme: '+s.title;fallback.hidden=false;canvas.style.visibility='hidden';$('#tag').textContent='360° · '+s.title.toLocaleUpperCase('de');$('#flight-caption').textContent=s.title+' · '+s.date+' · DJI Avata 360';$('#flight-description').textContent=s.description;$('#time').textContent='0:00';$('#duration').textContent=format(s.duration);seek.max=s.duration;seek.value=0;welcome.hidden=false;msg('');sync();document.querySelectorAll('.flight-card').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.station===name)));loadStill(name);try{const u=new URL(location.href);u.searchParams.set('flug',name);history.replaceState(null,'',u)}catch{}}
+document.querySelectorAll('.flight-card').forEach(b=>b.addEventListener('click',()=>selectStation(b.dataset.station)));
+const initial=new URLSearchParams(location.search).get('flug');if(initial&&Object.prototype.hasOwnProperty.call(stations,initial))selectStation(initial);
 new ResizeObserver(render).observe(viewport);
 
 })();
